@@ -10,3 +10,6 @@ docker_smoke_console.txt : 0
 docker_images.txt : 0
 docker_ps.txt : 0
 docker_logs.txt : 1
+git_push : 0
+git_log.txt : 0
+git_remote.txt : 0

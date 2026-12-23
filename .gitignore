@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 _anciens_fichiers_atelier9/
+wheelhouse/

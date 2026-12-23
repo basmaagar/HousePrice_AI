@@ -29,7 +29,11 @@ cmd /c "docker info > nul 2>&1"
 if ($LASTEXITCODE -ne 0) {
     Write-Host "  Docker Desktop n'est pas demarre : lancez-le puis relancez ce script."
 } else {
-    Run "docker build -t housepriceai:1.0 ." "docker_build.txt" | Out-Null
+    # Le reseau de Docker Desktop coupe les telechargements de pip : on telecharge les paquets
+    # Linux avec le reseau du PC, puis on construit l'image sans reseau (Dockerfile.local).
+    Write-Host "  Telechargement des paquets Linux (Python 3.12) dans wheelhouse\ ..."
+    Run "$py -m pip download -r requirements-api.txt --only-binary=:all: --python-version 3.12 --implementation cp --platform manylinux_2_28_x86_64 --platform manylinux_2_27_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux2014_x86_64 -d wheelhouse" "pip_download_wheelhouse.txt" | Out-Null
+    Run "docker build -f Dockerfile.local -t housepriceai:1.0 ." "docker_build.txt" | Out-Null
 
     Step "2/3 Docker : lancement du conteneur et smoke test (port 8001)"
     cmd /c "docker rm -f housepriceai-test > nul 2>&1"
@@ -44,7 +48,7 @@ if ($LASTEXITCODE -ne 0) {
 
 Step "3/3 Git : commit des corrections et envoi sur GitHub"
 git add -A
-git commit -q -m "Atelier 9 : correction du smoke test de la CI et du timeout pip dans le Dockerfile"
+git commit -q -m "Atelier 9 : Dockerfile.local (installation hors ligne) et resultats Docker"
 git push
 Add-Content -Path "$R\codes_retour_docker.txt" -Value "git_push : $LASTEXITCODE" -Encoding UTF8
 Run "git log --oneline -n 8" "git_log.txt" | Out-Null
