@@ -31,7 +31,9 @@ jobs:
         run: docker run -d --name hp -p 8000:8000 housepriceai:ci
       - name: Smoke test (le service répond)
         run: |
-          curl -f --retry 10 --retry-delay 2 --retry-connrefused http://localhost:8000/health | grep -q '"status":"ok"'
+          # --retry-all-errors : le conteneur accepte la connexion avant que uvicorn soit prêt
+          # (« Connection reset by peer »), --retry-connrefused ne suffit pas.
+          curl -fsS --retry 15 --retry-delay 2 --retry-all-errors http://localhost:8000/health | grep -q '"status":"ok"'
       - name: Afficher les logs du conteneur
         if: always()
         run: docker logs hp

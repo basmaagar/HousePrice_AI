@@ -2,7 +2,7 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY requirements-api.txt .
-RUN pip install --no-cache-dir -r requirements-api.txt
+RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r requirements-api.txt
 COPY app/ ./app/
 ENV MODEL_PATH=/app/models/model.joblib
 ENV OLLAMA_URL=http://host.docker.internal:11434/api/chat

@@ -35,4 +35,4 @@ tests/test_quartiers.py::test_quartier_connu_mal_ecrit_est_normalise[  AIN SEBAA
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 21 passed, 1 warning in 0.44s ========================
+======================== 21 passed, 1 warning in 0.37s ========================
