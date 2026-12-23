@@ -1,1 +1,20 @@
-Error response from daemon: No such container: housepriceai-test
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+{"path": "/health", "status": 200, "latency_ms": 2.5}
+INFO:     172.17.0.1:41354 - "GET /health HTTP/1.1" 200 OK
+{"path": "/health", "status": 200, "latency_ms": 1.0}
+INFO:     127.0.0.1:40846 - "GET /health HTTP/1.1" 200 OK
+{"path": "/health", "status": 200, "latency_ms": 32.3}
+INFO:     127.0.0.1:33232 - "GET /health HTTP/1.1" 200 OK
+{"path": "/estimate", "status": 200, "latency_ms": 35614.5}
+INFO:     172.17.0.1:41370 - "POST /estimate HTTP/1.1" 200 OK
+{"path": "/estimate", "status": 200, "latency_ms": 11233.6}
+INFO:     172.17.0.1:37534 - "POST /estimate HTTP/1.1" 200 OK
+{"path": "/estimate", "status": 422, "latency_ms": 13469.3}
+INFO:     172.17.0.1:45254 - "POST /estimate HTTP/1.1" 422 Unprocessable Entity
+{"path": "/health", "status": 200, "latency_ms": 2.1}
+INFO:     127.0.0.1:50300 - "GET /health HTTP/1.1" 200 OK
+{"path": "/estimate", "status": 422, "latency_ms": 12247.1}
+INFO:     172.17.0.1:33354 - "POST /estimate HTTP/1.1" 422 Unprocessable Entity

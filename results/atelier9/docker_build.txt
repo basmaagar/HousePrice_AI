@@ -1,7 +1,7 @@
 #0 building with "desktop-linux" instance using docker driver
 
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 607B 0.0s done
+#1 [internal] load build definition from Dockerfile.local
+#1 transferring dockerfile: 1.15kB 0.0s done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/python:3.12-slim
@@ -11,174 +11,70 @@
 #3 transferring context: 177B done
 #3 DONE 0.0s
 
-#4 [internal] load build context
-#4 transferring context: 1.14kB 0.0s done
-#4 DONE 0.0s
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#4 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.0s done
+#4 DONE 0.1s
 
-#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
-#5 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.1s done
-#5 DONE 0.1s
+#5 [internal] load build context
+#5 transferring context: 78.20MB 3.3s done
+#5 DONE 3.3s
 
-#6 [2/5] WORKDIR /app
+#6 [2/6] WORKDIR /app
 #6 CACHED
 
-#7 [3/5] COPY requirements-api.txt .
+#7 [3/6] COPY requirements-api.txt .
 #7 CACHED
 
-#8 [4/5] RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r requirements-api.txt
-#8 17.77 Collecting fastapi==0.166.0 (from -r requirements-api.txt (line 1))
-#8 18.79   Downloading fastapi-0.166.0-py3-none-any.whl.metadata (27 kB)
-#8 20.04 Collecting uvicorn==0.56.0 (from -r requirements-api.txt (line 2))
-#8 20.23   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
-#8 22.86 Collecting pydantic==2.14.4 (from -r requirements-api.txt (line 3))
-#8 22.93   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
-#8 23.72 Collecting requests==2.34.2 (from -r requirements-api.txt (line 4))
-#8 24.12   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
-#8 25.93 Collecting pandas==3.1.2 (from -r requirements-api.txt (line 5))
-#8 26.15   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
-#8 31.69 Collecting numpy==2.5.5 (from -r requirements-api.txt (line 6))
-#8 31.91   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
-#8 33.11 Collecting scikit-learn==1.10.0 (from -r requirements-api.txt (line 7))
-#8 34.95   Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
-#8 35.36 Collecting joblib==1.6.0 (from -r requirements-api.txt (line 8))
-#8 35.90   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
-#8 40.32 Collecting starlette>=1.6.0 (from fastapi==0.166.0->-r requirements-api.txt (line 1))
-#8 40.84   Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)
-#8 42.37 Collecting anyio>=4.1.0 (from fastapi==0.166.0->-r requirements-api.txt (line 1))
-#8 42.46   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
-#8 42.78 Collecting typing-extensions>=4.8.0 (from fastapi==0.166.0->-r requirements-api.txt (line 1))
-#8 42.86   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
-#8 43.17 Collecting typing-inspection>=0.4.2 (from fastapi==0.166.0->-r requirements-api.txt (line 1))
-#8 43.49   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
-#8 43.88 Collecting annotated-doc>=0.0.2 (from fastapi==0.166.0->-r requirements-api.txt (line 1))
-#8 43.95   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
-#8 44.22 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.166.0->-r requirements-api.txt (line 1))
-#8 44.30   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
-#8 44.62 Collecting click>=7.0 (from uvicorn==0.56.0->-r requirements-api.txt (line 2))
-#8 46.06   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
-#8 46.62 Collecting h11>=0.8 (from uvicorn==0.56.0->-r requirements-api.txt (line 2))
-#8 46.76   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
-#8 48.50 Collecting annotated-types>=0.6.0 (from pydantic==2.14.4->-r requirements-api.txt (line 3))
-#8 48.77   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
-#8 67.61 Collecting pydantic-core==2.50.5 (from pydantic==2.14.4->-r requirements-api.txt (line 3))
-#8 67.63   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
-#8 70.01 Collecting charset_normalizer<4,>=2 (from requests==2.34.2->-r requirements-api.txt (line 4))
-#8 70.07   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
-#8 70.65 Collecting idna<4,>=2.5 (from requests==2.34.2->-r requirements-api.txt (line 4))
-#8 70.68   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
-#8 70.91 Collecting urllib3<3,>=1.26 (from requests==2.34.2->-r requirements-api.txt (line 4))
-#8 70.98   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
-#8 71.17 Collecting certifi>=2023.5.7 (from requests==2.34.2->-r requirements-api.txt (line 4))
-#8 71.23   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
-#8 71.43 Collecting python-dateutil>=2.9.0 (from pandas==3.1.2->-r requirements-api.txt (line 5))
-#8 71.48   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
-#8 73.36 Collecting scipy>=1.12.0 (from scikit-learn==1.10.0->-r requirements-api.txt (line 7))
-#8 73.41   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
-#8 73.81 Collecting narwhals>=2.0.1 (from scikit-learn==1.10.0->-r requirements-api.txt (line 7))
-#8 73.85   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
-#8 73.95 Collecting threadpoolctl>=3.5.0 (from scikit-learn==1.10.0->-r requirements-api.txt (line 7))
-#8 74.00   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
-#8 74.26 Collecting cloudpickle>=3.0 (from joblib==1.6.0->-r requirements-api.txt (line 8))
-#8 74.28   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
-#8 74.41 Collecting tzdata (from python-dateutil>=2.9.0->pandas==3.1.2->-r requirements-api.txt (line 5))
-#8 74.44   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
-#8 74.67 Downloading fastapi-0.166.0-py3-none-any.whl (161 kB)
-#8 75.71 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
-#8 76.03 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
-#8 77.23 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
-#8 77.36 Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
-#8 99.96    ━━━━━━━━━━                               3.0/12.0 MB 123.1 kB/s eta 0:01:14
-#8 100.7 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
-#8 260.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━             11.0/15.7 MB 268.1 kB/s eta 0:00:18
-#8 262.1 
-#8 262.1 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
-#8 262.1 [notice] To update, run: pip install --upgrade pip
-#8 262.2 ERROR: Exception:
-#8 262.2 Traceback (most recent call last):
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 438, in _error_catcher
-#8 262.2     yield
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 561, in read
-#8 262.2     data = self._fp_read(amt) if not fp_closed else b""
-#8 262.2            ^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 527, in _fp_read
-#8 262.2     return self._fp.read(amt) if amt is not None else self._fp.read()
-#8 262.2            ^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/http/client.py", line 494, in read
-#8 262.2     s = self.fp.read(amt)
-#8 262.2         ^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/socket.py", line 720, in readinto
-#8 262.2     return self._sock.recv_into(b)
-#8 262.2            ^^^^^^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/ssl.py", line 1264, in recv_into
-#8 262.2     return self.read(nbytes, buffer)
-#8 262.2            ^^^^^^^^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/ssl.py", line 1116, in read
-#8 262.2     return self._sslobj.read(len, buffer)
-#8 262.2            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-#8 262.2 TimeoutError: The read operation timed out
-#8 262.2 
-#8 262.2 During handling of the above exception, another exception occurred:
-#8 262.2 
-#8 262.2 Traceback (most recent call last):
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 106, in _run_wrapper
-#8 262.2     status = _inner_run()
-#8 262.2              ^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 97, in _inner_run
-#8 262.2     return self.run(options, args)
-#8 262.2            ^^^^^^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/cli/req_command.py", line 67, in wrapper
-#8 262.2     return func(self, options, args)
-#8 262.2            ^^^^^^^^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/commands/install.py", line 386, in run
-#8 262.2     requirement_set = resolver.resolve(
-#8 262.2                       ^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/resolver.py", line 179, in resolve
-#8 262.2     self.factory.preparer.prepare_linked_requirements_more(reqs)
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/operations/prepare.py", line 554, in prepare_linked_requirements_more
-#8 262.2     self._complete_partial_requirements(
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/operations/prepare.py", line 469, in _complete_partial_requirements
-#8 262.2     for link, (filepath, _) in batch_download:
-#8 262.2                                ^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/network/download.py", line 184, in __call__
-#8 262.2     for chunk in chunks:
-#8 262.2                  ^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/cli/progress_bars.py", line 55, in _rich_progress_bar
-#8 262.2     for chunk in iterable:
-#8 262.2                  ^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_internal/network/utils.py", line 65, in response_chunks
-#8 262.2     for chunk in response.raw.stream(
-#8 262.2                  ^^^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 622, in stream
-#8 262.2     data = self.read(amt=amt, decode_content=decode_content)
-#8 262.2            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 560, in read
-#8 262.2     with self._error_catcher():
-#8 262.2          ^^^^^^^^^^^^^^^^^^^^^
-#8 262.2   File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
-#8 262.2     self.gen.throw(value)
-#8 262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 443, in _error_catcher
-#8 262.2     raise ReadTimeoutError(self._pool, None, "Read timed out.")
-#8 262.2 pip._vendor.urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out.
-#8 ERROR: process "/bin/sh -c pip install --no-cache-dir --default-timeout=120 --retries 10 -r requirements-api.txt" did not complete successfully: exit code: 2
-------
- > [4/5] RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r requirements-api.txt:
-262.2     data = self.read(amt=amt, decode_content=decode_content)
-262.2            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 560, in read
-262.2     with self._error_catcher():
-262.2          ^^^^^^^^^^^^^^^^^^^^^
-262.2   File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
-262.2     self.gen.throw(value)
-262.2   File "/usr/local/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py", line 443, in _error_catcher
-262.2     raise ReadTimeoutError(self._pool, None, "Read timed out.")
-262.2 pip._vendor.urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out.
-------
-Dockerfile:5
---------------------
-   3 |     WORKDIR /app
-   4 |     COPY requirements-api.txt .
-   5 | >>> RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r requirements-api.txt
-   6 |     COPY app/ ./app/
-   7 |     ENV MODEL_PATH=/app/models/model.joblib
---------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c pip install --no-cache-dir --default-timeout=120 --retries 10 -r requirements-api.txt" did not complete successfully: exit code: 2
+#8 [4/6] COPY wheelhouse/ /wheels/
+#8 DONE 0.2s
+
+#9 [5/6] RUN pip install --no-cache-dir --no-index --find-links=/wheels -r requirements-api.txt     && rm -rf /wheels
+#9 2.194 Looking in links: /wheels
+#9 2.206 Processing /wheels/fastapi-0.166.0-py3-none-any.whl (from -r requirements-api.txt (line 1))
+#9 2.226 Processing /wheels/uvicorn-0.56.0-py3-none-any.whl (from -r requirements-api.txt (line 2))
+#9 2.233 Processing /wheels/pydantic-2.14.4-py3-none-any.whl (from -r requirements-api.txt (line 3))
+#9 2.244 Processing /wheels/requests-2.34.2-py3-none-any.whl (from -r requirements-api.txt (line 4))
+#9 2.250 Processing /wheels/pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (from -r requirements-api.txt (line 5))
+#9 2.321 Processing /wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements-api.txt (line 6))
+#9 2.381 Processing /wheels/scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements-api.txt (line 7))
+#9 2.413 Processing /wheels/joblib-1.6.0-py3-none-any.whl (from -r requirements-api.txt (line 8))
+#9 2.421 Processing /wheels/starlette-1.11.2-py3-none-any.whl (from fastapi==0.166.0->-r requirements-api.txt (line 1))
+#9 2.426 Processing /wheels/anyio-4.16.0-py3-none-any.whl (from fastapi==0.166.0->-r requirements-api.txt (line 1))
+#9 2.431 Processing /wheels/typing_extensions-4.16.0-py3-none-any.whl (from fastapi==0.166.0->-r requirements-api.txt (line 1))
+#9 2.435 Processing /wheels/typing_inspection-0.4.5-py3-none-any.whl (from fastapi==0.166.0->-r requirements-api.txt (line 1))
+#9 2.439 Processing /wheels/annotated_doc-0.0.7-py3-none-any.whl (from fastapi==0.166.0->-r requirements-api.txt (line 1))
+#9 2.443 Processing /wheels/opentelemetry_api-1.46.2-py3-none-any.whl (from fastapi==0.166.0->-r requirements-api.txt (line 1))
+#9 2.447 Processing /wheels/click-8.5.1-py3-none-any.whl (from uvicorn==0.56.0->-r requirements-api.txt (line 2))
+#9 2.451 Processing /wheels/h11-0.16.0-py3-none-any.whl (from uvicorn==0.56.0->-r requirements-api.txt (line 2))
+#9 2.456 Processing /wheels/annotated_types-0.8.0-py3-none-any.whl (from pydantic==2.14.4->-r requirements-api.txt (line 3))
+#9 2.459 Processing /wheels/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from pydantic==2.14.4->-r requirements-api.txt (line 3))
+#9 2.471 Processing /wheels/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from requests==2.34.2->-r requirements-api.txt (line 4))
+#9 2.477 Processing /wheels/idna-3.22-py3-none-any.whl (from requests==2.34.2->-r requirements-api.txt (line 4))
+#9 2.482 Processing /wheels/urllib3-2.8.1-py3-none-any.whl (from requests==2.34.2->-r requirements-api.txt (line 4))
+#9 2.487 Processing /wheels/certifi-2026.11.20-py3-none-any.whl (from requests==2.34.2->-r requirements-api.txt (line 4))
+#9 2.492 Processing /wheels/python_dateutil-4.0.0-py3-none-any.whl (from pandas==3.1.2->-r requirements-api.txt (line 5))
+#9 2.498 Processing /wheels/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from scikit-learn==1.10.0->-r requirements-api.txt (line 7))
+#9 2.620 Processing /wheels/narwhals-2.31.0-py3-none-any.whl (from scikit-learn==1.10.0->-r requirements-api.txt (line 7))
+#9 2.629 Processing /wheels/threadpoolctl-3.8.0-py3-none-any.whl (from scikit-learn==1.10.0->-r requirements-api.txt (line 7))
+#9 2.635 Processing /wheels/cloudpickle-3.1.3-py3-none-any.whl (from joblib==1.6.0->-r requirements-api.txt (line 8))
+#9 2.649 Processing /wheels/tzdata-2026.6-py2.py3-none-any.whl (from python-dateutil>=2.9.0->pandas==3.1.2->-r requirements-api.txt (line 5))
+#9 2.777 Installing collected packages: urllib3, tzdata, typing-extensions, threadpoolctl, numpy, narwhals, idna, h11, cloudpickle, click, charset_normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pydantic-core, opentelemetry-api, joblib, anyio, starlette, scikit-learn, pydantic, pandas, fastapi
+#9 21.55 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 fastapi-0.166.0 h11-0.16.0 idna-3.22 joblib-1.6.0 narwhals-2.31.0 numpy-2.5.5 opentelemetry-api-1.46.2 pandas-3.1.2 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 requests-2.34.2 scikit-learn-1.10.0 scipy-1.18.1 starlette-1.11.2 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 uvicorn-0.56.0
+#9 21.55 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 21.9s
+
+#10 [6/6] COPY app/ ./app/
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 14.1s done
+#11 exporting manifest sha256:3fd2efaed06fc9423a862c06da0a7515f7b006d509c01fd127e81d3b743eafc3 0.0s done
+#11 exporting config sha256:1b03e92c24a7c126cd02ea0c620e6e8cc76979023d7a1de6dc1a6ef3924baf94 0.0s done
+#11 exporting attestation manifest sha256:1bc015dae92e0686b587b5525cd5ae8e58e9ad57bec617798f46de8f28aa4fce 0.0s done
+#11 exporting manifest list sha256:007b557416773d2c72c7a4b56a68bf858a7750b47649c3320130d1cb7b57cb97 0.0s done
+#11 naming to docker.io/library/housepriceai:1.0
+#11 naming to docker.io/library/housepriceai:1.0 done
+#11 unpacking to docker.io/library/housepriceai:1.0
+#11 unpacking to docker.io/library/housepriceai:1.0 4.1s done
+#11 DONE 18.3s

@@ -6,3 +6,17 @@ __pycache__/
 .ruff_cache/
 _anciens_fichiers_atelier9/
 wheelhouse/
+
+# Scripts de lancement locaux (propres a ce poste)
+*.bat
+*.ps1
+
+# Journaux techniques des scripts de lancement
+results/atelier9/codes_retour*.txt
+results/atelier9/git_log.txt
+results/atelier9/git_remote.txt
+results/atelier9/pip_install.txt
+results/atelier9/pip_download_wheelhouse.txt
+results/atelier9/uvicorn_out.txt
+results/evaluation.json
+results/atelier9/evaluation.json

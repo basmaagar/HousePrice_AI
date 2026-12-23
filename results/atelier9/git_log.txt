@@ -1,6 +1,0 @@
-29e91e5 Atelier 9 : tests avec faux LLM, evaluation, regle des quartiers, API FastAPI, Docker, CI
-68a1bb8 Atelier 9 : tests avec faux LLM, evaluation, regle des quartiers, API FastAPI, Docker, CI
-1f7083d Atelier 8 : extraction LLM (Ollama), validation Pydantic, prédiction
-4c21dd9 Pipeline DVC : entraînement reproductible
-3bb6295 Version 2 : mise à jour du dataset
-e46ac23 Version initiale du projet avec dataset DVC

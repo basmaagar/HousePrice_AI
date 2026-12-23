@@ -1,1 +1,2 @@
-CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+CONTAINER ID   IMAGE              COMMAND                  CREATED              STATUS                        PORTS                                         NAMES
+f114bd015886   housepriceai:1.0   "uvicorn app.api:app…"   About a minute ago   Up About a minute (healthy)   0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp   housepriceai-test

@@ -1,5 +1,0 @@
-INFO:     127.0.0.1:65258 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65261 - "POST /estimate HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58161 - "POST /estimate HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64529 - "POST /estimate HTTP/1.1" 422 Unprocessable Entity
-INFO:     127.0.0.1:63773 - "POST /estimate HTTP/1.1" 422 Unprocessable Entity
