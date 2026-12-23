@@ -1,0 +1,15 @@
+6/6 champs  Je cherche une villa à Maarif de 150 m², 4 chambres, 3 salle
+6/6 champs  Appartement de 85 m2 au Centre, 2 chambres, 1 salle de bain,
+6/6 champs  Maison de 200 m² à Sidi Maarouf avec 5 chambres et 3 salles 
+6/6 champs  Un 3 pièces de 95 m² à Ain Sebaa, 2 chambres, 1 salle de bai
+6/6 champs  Appartement de 70 m2, 2 chambres, 1 salle de bain, 10 ans, à
+6/6 champs  Je cherche une maison à Maarif, 3 chambres, 2 salles de bain
+INVALIDE  Je cherche une grande maison familiale dans un quartier calm
+    refusé : neighborhood Input should be 'Ain Sebaa', 'Centre', 'Maarif' or 'Sidi Maarouf' (valeur reçue : 'calme')
+6/6 champs  Villa neuve (0 an) de 300 m² à Maarif, 5 chambres, 4 salles 
+{
+  "messages": 8,
+  "valid_rate": 0.875,
+  "field_accuracy": 0.875,
+  "avg_seconds": 17.1
+}

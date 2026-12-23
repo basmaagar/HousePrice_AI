@@ -42,7 +42,8 @@ def run_case(label, message, temperature=0.0):
         return rec
     rec["seconds"] = round(time.perf_counter() - t0, 2)
     rec["raw_json"] = raw
-    log(f"\n[{label}] T={temperature} ({rec['seconds']} s)\n  Message : {message}\n  JSON brut : {raw}")
+    log(f"\n[{label}] T={temperature} ({rec['seconds']} s)")
+    log(f"  Message : {message}\n  JSON brut : {raw}")
     try:
         feats = HouseFeatures.model_validate_json(raw)
         values = feats.model_dump()
@@ -61,10 +62,20 @@ def run_case(label, message, temperature=0.0):
     return rec
 
 
+
+def save_json(data):
+    text = json.dumps(data, ensure_ascii=False, indent=2)
+    (OUT / "atelier8_resultats.json").write_text(text, encoding="utf-8")
+
+
+def run_command(args):
+    return subprocess.run(args, capture_output=True, text=True, timeout=30).stdout
+
+
 results = {"environment": {"python": platform.python_version(), "os": platform.platform()}}
 try:
-    results["environment"]["ollama_list"] = subprocess.run(["ollama", "list"], capture_output=True, text=True, timeout=30).stdout
-    results["environment"]["ollama_version"] = subprocess.run(["ollama", "--version"], capture_output=True, text=True, timeout=30).stdout.strip()
+    results["environment"]["ollama_list"] = run_command(["ollama", "list"])
+    results["environment"]["ollama_version"] = run_command(["ollama", "--version"]).strip()
 except Exception as e:
     results["environment"]["ollama_list"] = f"indisponible : {e}"
 log("=== ollama list ===\n" + str(results["environment"].get("ollama_list")))
@@ -73,44 +84,61 @@ log("=== ollama list ===\n" + str(results["environment"].get("ollama_list")))
 log("\n=== Étape 1 : premier appel ===")
 t0 = time.perf_counter()
 try:
-    r = requests.post(nlp.OLLAMA_URL, json={"model": nlp.MODEL_NAME, "stream": False,
-        "messages": [{"role": "user", "content": "Explique en une phrase ce qu'est un logement immobilier."}]}, timeout=120)
+    question = "Explique en une phrase ce qu'est un logement immobilier."
+    r = requests.post(nlp.OLLAMA_URL, timeout=300, json={
+        "model": nlp.MODEL_NAME, "stream": False,
+        "messages": [{"role": "user", "content": question}],
+    })
     r.raise_for_status()
-    results["step1"] = {"answer": r.json()["message"]["content"], "seconds": round(time.perf_counter() - t0, 2)}
+    results["step1"] = {"answer": r.json()["message"]["content"],
+                        "seconds": round(time.perf_counter() - t0, 2)}
     log(results["step1"]["answer"], f"({results['step1']['seconds']} s)")
 except Exception as e:
     results["step1"] = {"error": str(e)}
     log("ERREUR :", e)
     log("Ollama ne répond pas : démarrez-le puis relancez ce script.")
-    (OUT / "atelier8_resultats.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    raise SystemExit(1)
+    save_json(results)
+    raise SystemExit(1) from e
+
+MAISON_A = "Maison à Maarif, 120 m², 3 chambres, 2 salles de bain, 10 ans, à 5,5 km du centre."
+MAISON_B = ("Je souhaite acheter à Maarif une maison de 120 mètres carrés, comprenant trois "
+            "chambres et deux salles de bain. Elle a dix ans et se situe à cinq kilomètres "
+            "et demi du centre.")
 
 log("\n=== Étape 2 / 4 : exemple du sujet ===")
-results["step2"] = run_case("exemple_sujet", "Maison à Maarif de 120 m2, 3 chambres, 2 salles de bain, 10 ans, à 5.5 km du centre.")
-results["step2_long"] = run_case("exemple_2_1", "Je cherche une maison à Maarif de 120 m², avec 3 chambres et 2 salles de bain. Elle a 10 ans et se trouve à 5,5 km du centre-ville.")
+results["step2"] = run_case(
+    "exemple_sujet",
+    "Maison à Maarif de 120 m2, 3 chambres, 2 salles de bain, 10 ans, à 5.5 km du centre.")
+results["step2_long"] = run_case(
+    "exemple_2_1",
+    "Je cherche une maison à Maarif de 120 m², avec 3 chambres et 2 salles de bain. "
+    "Elle a 10 ans et se trouve à 5,5 km du centre-ville.")
 
 log("\n=== Exercice 1 : formulations ===")
-results["ex1"] = [
-    run_case("A", "Maison à Maarif, 120 m², 3 chambres, 2 salles de bain, 10 ans, à 5,5 km du centre."),
-    run_case("B", "Je souhaite acheter à Maarif une maison de 120 mètres carrés, comprenant trois chambres et deux salles de bain. Elle a dix ans et se situe à cinq kilomètres et demi du centre."),
-]
+results["ex1"] = [run_case("A", MAISON_A), run_case("B", MAISON_B)]
+
 log("\n=== Exercice 2 : informations manquantes ===")
 results["ex2"] = [
     run_case("manque_1", "Je cherche un appartement de 90 m² avec deux chambres à Casablanca."),
     run_case("manque_2", "Je cherche une grande maison familiale dans un quartier calme."),
 ]
-log("\n=== Exercice 3 : valeurs incohérentes ===")
-results["ex3"] = [
-    run_case("surface_negative", "Maison à Maarif de -50 m², 3 chambres, 2 salles de bain, 10 ans, à 5 km du centre."),
-    run_case("chambres_negatives", "Maison à Maarif de 120 m², -2 chambres, 2 salles de bain, 10 ans, à 5 km du centre."),
-    run_case("distance_negative", "Maison à Maarif de 120 m², 3 chambres, 2 salles de bain, 10 ans, à -3 km du centre."),
-]
-log("\n=== Exercice 4 : température ===")
-msg = "Je souhaite acheter à Maarif une maison de 120 mètres carrés, comprenant trois chambres et deux salles de bain. Elle a dix ans et se situe à cinq kilomètres et demi du centre."
-results["ex4"] = {"message": msg,
-                  "t0": [run_case(f"T0_essai{i}", msg, 0.0) for i in range(1, 6)],
-                  "t1": [run_case(f"T1_essai{i}", msg, 1.0) for i in range(1, 6)]}
 
-(OUT / "atelier8_resultats.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+log("\n=== Exercice 3 : valeurs incohérentes ===")
+FIN = "2 salles de bain, 10 ans"
+results["ex3"] = [
+    run_case("surface_negative",
+             f"Maison à Maarif de -50 m², 3 chambres, {FIN}, à 5 km du centre."),
+    run_case("chambres_negatives",
+             f"Maison à Maarif de 120 m², -2 chambres, {FIN}, à 5 km du centre."),
+    run_case("distance_negative",
+             f"Maison à Maarif de 120 m², 3 chambres, {FIN}, à -3 km du centre."),
+]
+
+log("\n=== Exercice 4 : température ===")
+results["ex4"] = {"message": MAISON_B,
+                  "t0": [run_case(f"T0_essai{i}", MAISON_B, 0.0) for i in range(1, 6)],
+                  "t1": [run_case(f"T1_essai{i}", MAISON_B, 1.0) for i in range(1, 6)]}
+
+save_json(results)
 (OUT / "atelier8_resultats.txt").write_text("\n".join(log_lines), encoding="utf-8")
 log("\nRésultats enregistrés dans results/atelier8_resultats.json et .txt")

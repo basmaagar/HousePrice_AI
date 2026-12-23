@@ -1,0 +1,9 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "health": {
+    "status_code": null,
+    "body": "le service ne répond pas",
+    "attente_s": 120
+  },
+  "estimate": []
+}

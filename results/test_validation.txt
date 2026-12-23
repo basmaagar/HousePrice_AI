@@ -1,0 +1,6 @@
+area_m2=120.0 bedrooms=3 bathrooms=2 age_years=10.0 distance_center_km=5.5 neighborhood='Maarif'
+Données rejetées :
+1 validation error for HouseFeatures
+area_m2
+  Input should be greater than 0 [type=greater_than, input_value=-50, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than

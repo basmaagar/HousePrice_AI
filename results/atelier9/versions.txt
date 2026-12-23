@@ -1,0 +1,12 @@
+PS> python --version 
+Python 3.12.10
+PS> ollama list 
+NAME              ID              SIZE      MODIFIED     
+qwen2.5:7b        845dbda0ea48    4.7 GB    8 months ago    
+phi:latest        e2fd6321a5fe    1.6 GB    8 months ago    
+mistral:latest    6577803aa9a0    4.4 GB    8 months ago    
+qwen3.5:cloud     a7bf6f7891c3    -         8 months ago    
+PS> git --version 
+git version 2.52.0.windows.1
+PS> docker --version 
+Docker version 29.1.3, build f52814d

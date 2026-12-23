@@ -1,0 +1,11 @@
+ Le volume dans le lecteur C n’a pas de nom.
+ Le numéro de série du volume est BC7D-6806
+
+ Répertoire de C:\Users\basma\OneDrive\Bureau\MLOps\TP7_HousePrice_AI\models
+
+15/12/2026  22:41    <DIR>          .
+16/12/2026  09:33    <DIR>          ..
+15/12/2026  22:41                14 .gitignore
+15/12/2026  22:41         5.225.780 model.joblib
+               2 fichier(s)        5.225.794 octets
+               2 Rép(s)  11.060.027.392 octets libres

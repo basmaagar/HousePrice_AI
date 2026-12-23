@@ -1,0 +1,9 @@
+INFO:     Started server process [2632]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"path": "/health", "status": 200, "latency_ms": 4.0}
+{"path": "/estimate", "status": 200, "latency_ms": 22150.9}
+{"path": "/estimate", "status": 200, "latency_ms": 14365.1}
+{"path": "/estimate", "status": 422, "latency_ms": 16112.0}
+{"path": "/estimate", "status": 422, "latency_ms": 16558.4}

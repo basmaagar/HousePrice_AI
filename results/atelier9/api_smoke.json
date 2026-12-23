@@ -1,0 +1,71 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "model_loaded": true
+    },
+    "attente_s": 12.2
+  },
+  "estimate": [
+    {
+      "cas": "description complète",
+      "message": "Maison à Maarif de 120 m², 3 chambres, 2 salles de bain, 10 ans, à 5,5 km du centre.",
+      "status_code": 200,
+      "secondes": 22.16,
+      "body": {
+        "status": "ok",
+        "features": {
+          "area_m2": 120.0,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "age_years": 10.0,
+          "distance_center_km": 5.5,
+          "neighborhood": "Maarif"
+        },
+        "price_mad": 1678769.43
+      }
+    },
+    {
+      "cas": "description incomplète",
+      "message": "Appartement de 75 m² à Maarif avec 2 chambres.",
+      "status_code": 200,
+      "secondes": 14.39,
+      "body": {
+        "status": "incomplete",
+        "missing": [
+          "bathrooms",
+          "age_years",
+          "distance_center_km"
+        ],
+        "features": {
+          "area_m2": 75.0,
+          "bedrooms": 2,
+          "bathrooms": null,
+          "age_years": null,
+          "distance_center_km": null,
+          "neighborhood": "Maarif"
+        }
+      }
+    },
+    {
+      "cas": "quartier inconnu",
+      "message": "Maison de 180 m² à Anfa, 4 chambres, 3 salles de bain, 12 ans, à 3 km du centre.",
+      "status_code": 422,
+      "secondes": 16.14,
+      "body": {
+        "detail": "Données extraites invalides"
+      }
+    },
+    {
+      "cas": "distance négative",
+      "message": "Maison à Maarif de 120 m², 3 chambres, 2 salles de bain, 10 ans, à -3 km du centre.",
+      "status_code": 422,
+      "secondes": 16.56,
+      "body": {
+        "detail": "Données extraites invalides"
+      }
+    }
+  ]
+}

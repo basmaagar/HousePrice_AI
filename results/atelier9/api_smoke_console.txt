@@ -1,0 +1,13 @@
+GET http://127.0.0.1:8000/health -> 200 {'status': 'ok', 'model_loaded': True}
+
+POST /estimate (description complète) -> 200 en 22.16 s
+{"status": "ok", "features": {"area_m2": 120.0, "bedrooms": 3, "bathrooms": 2, "age_years": 10.0, "distance_center_km": 5.5, "neighborhood": "Maarif"}, "price_mad": 1678769.43}
+
+POST /estimate (description incomplète) -> 200 en 14.39 s
+{"status": "incomplete", "missing": ["bathrooms", "age_years", "distance_center_km"], "features": {"area_m2": 75.0, "bedrooms": 2, "bathrooms": null, "age_years": null, "distance_center_km": null, "neighborhood": "Maarif"}}
+
+POST /estimate (quartier inconnu) -> 422 en 16.14 s
+{"detail": "Données extraites invalides"}
+
+POST /estimate (distance négative) -> 422 en 16.56 s
+{"detail": "Données extraites invalides"}
